@@ -1,15 +1,30 @@
-# environment
+# ---- Python environment (reinstall with: pip install -r requirements.txt) ----
 .venv/
 __pycache__/
+*.pyc
 .ipynb_checkpoints/
+
+# ---- OS files ----
 .DS_Store
 
-# datasets (license forbids redistribution; see data/README.md)
+# ---- Datasets: licenses forbid redistribution, see data/README.md ----
+# TwiBot-22, MGTAB, Cresci-15 and any processed versions
 data/raw/
 data/processed/
+*.pt
+*.zip
 
-# course-internal / personal files not part of the project
+# ---- Course-internal files (contain classmates' names / contact info) ----
 ML_Group_Leader.xlsx
 ML_Track_Groups.xlsx
+*.xlsx
+
+# ---- Course slides / announcement screenshots ----
 /slides/
+
+# ---- Original proposal folder (copies of slides/scripts live in docs/proposal/) ----
 /proposal/
+
+# ---- Videos (too large for git; link to them in README instead) ----
+*.mp4
+*.mov
