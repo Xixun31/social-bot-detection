@@ -11,5 +11,5 @@ data/processed/
 # course-internal / personal files not part of the project
 ML_Group_Leader.xlsx
 ML_Track_Groups.xlsx
-slides/
-proposal/
+/slides/
+/proposal/

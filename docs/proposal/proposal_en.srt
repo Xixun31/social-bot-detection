@@ -1,0 +1,136 @@
+1
+00:00:00,000 --> 00:00:05,000
+Hi everyone, we are Group 34. Our topic is Social Bot Detection.
+
+2
+00:00:06,000 --> 00:00:13,000
+Why did we choose this topic? Social media today is flooded with fake accounts run by bots.
+
+3
+00:00:13,000 --> 00:00:20,000
+Analyzing whether these accounts are bots or humans takes a lot of manpower and time.
+
+4
+00:00:20,000 --> 00:00:26,000
+Our research question is whether we can use an account's basic profile and its behavior
+
+5
+00:00:26,000 --> 00:00:31,000
+to tell whether the account is a bot.
+
+6
+00:00:31,000 --> 00:00:36,000
+Our dataset is the Cresci-2017 benchmark.
+
+7
+00:00:36,000 --> 00:00:46,000
+It contains each account's profile information, such as follower count and following count,
+
+8
+00:00:46,000 --> 00:00:53,000
+as well as its behavior, such as posting frequency and post content.
+
+9
+00:00:53,000 --> 00:01:02,000
+In our experiments, we label each account as bot or human, represented by 1 and 0.
+
+10
+00:01:02,000 --> 00:01:08,000
+When using the data, we will make sure the features and classes are balanced.
+
+11
+00:01:10,000 --> 00:01:14,000
+This is our experimental process. The first step is data preprocessing.
+
+12
+00:01:14,000 --> 00:01:23,000
+We first check the dataset for missing values and process any features that need it.
+
+13
+00:01:23,000 --> 00:01:26,000
+Second, we will train two groups of models:
+
+14
+00:01:26,000 --> 00:01:29,000
+the first group is traditional ML models, and the second is DL models.
+
+15
+00:01:29,000 --> 00:01:33,000
+The ML models are Logistic Classifier, Random Forest, and LightGBM.
+
+16
+00:01:33,000 --> 00:01:37,000
+For DL, we use LSTM and fine-tuned BERT.
+
+17
+00:01:37,000 --> 00:01:43,000
+Next, we will do a feature comparison.
+
+18
+00:01:43,000 --> 00:01:45,000
+First, we train the model
+
+19
+00:01:45,000 --> 00:01:55,000
+using only the account's profile data, or adding the account's behavior data as well.
+
+20
+00:01:55,000 --> 00:01:58,000
+Finally, we will analyze our results.
+
+21
+00:01:58,000 --> 00:02:01,000
+How will we measure model performance?
+
+22
+00:02:01,000 --> 00:02:04,000
+Our main metric is the F1-score,
+
+23
+00:02:04,000 --> 00:02:08,000
+because it balances Precision and Recall well.
+
+24
+00:02:08,000 --> 00:02:16,000
+Then we will compare two different experiments.
+
+25
+00:02:16,000 --> 00:02:23,000
+The first adds Behavior Features, that is, the account's behavior;
+
+26
+00:02:23,000 --> 00:02:29,000
+the second compares whether ML and DL models perform differently.
+
+27
+00:02:29,000 --> 00:02:34,000
+We will also pay attention to False Positives,
+
+28
+00:02:34,000 --> 00:02:41,000
+that is, whether the model mistakes real human accounts for bot accounts.
+
+29
+00:02:41,000 --> 00:02:44,000
+This is our timeline.
+
+30
+00:02:44,000 --> 00:02:49,000
+First, we do data preprocessing,
+
+31
+00:02:49,000 --> 00:02:53,000
+then feature engineering and model training,
+
+32
+00:02:53,000 --> 00:02:58,000
+then experiments and result analysis,
+
+33
+00:02:58,000 --> 00:03:03,000
+and finally, we prepare the demo and presentation.
+
+34
+00:03:03,000 --> 00:03:06,000
+OK, that's about it.
+
