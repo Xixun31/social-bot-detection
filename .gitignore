@@ -1,0 +1,15 @@
+# environment
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+
+# datasets (license forbids redistribution; see data/README.md)
+data/raw/
+data/processed/
+
+# course-internal / personal files not part of the project
+ML_Group_Leader.xlsx
+ML_Track_Groups.xlsx
+slides/
+proposal/

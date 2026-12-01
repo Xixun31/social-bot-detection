@@ -1,0 +1,84 @@
+# Social Bot Detection: Do Bot Detectors Trained on Old Data Still Work?
+
+Term project for **Introduction to Machine Learning (機器學習概論), NTHU, Fall 2026** — Regular Track.
+Instructor: Prof. Po-Chih Kuo.
+
+## What we are doing
+
+Social bots are accounts run by software that post spam, amplify content, or inflate follower counts. Checking millions of accounts by hand is impossible, so we build **machine-learning classifiers that decide whether an account is a bot (1) or a human (0)** using only account-level information: follower/following counts, number of tweets, account age, profile fields, and features derived from them.
+
+Our research questions:
+
+1. **Baseline** — How well do classical models (Logistic Regression, Decision Tree, Random Forest) detect bots on a recent benchmark (TwiBot-22)?
+2. **Feature groups** — Do behaviour-derived features (e.g. tweets per day, follower/following ratio) improve over raw profile counts alone?
+3. **Cross-era generalization (main contribution)** — Bots change over time. If a model is trained on an *old* dataset (Cresci-15, 2015) and tested on a *newer* one (TwiBot-22, 2022), how much does performance drop, and which features stop being useful?
+
+### Changes since the proposal
+The proposal planned to use Cresci-2017. Following TA feedback that this data is outdated, we moved our main experiments to **TwiBot-22** (NeurIPS 2022 benchmark, ~1M users) and **MGTAB** (2022), and now use the older Cresci data to study how detectors age (question 3).
+
+## Datasets
+
+| Dataset | Year | Labelled users | Role |
+|---|---|---|---|
+| TwiBot-22 | 2022 | ~1,000,000 | main benchmark (official train/valid/test split) |
+| MGTAB | 2022 | 10,199 | second recent dataset |
+| Cresci-15 | 2015 | ~5,300 | "old" data for the cross-era experiment |
+
+Raw data is not in this repo — see [`data/README.md`](data/README.md) for download instructions.
+
+## Method
+
+1. **EDA** — label balance, split sizes, distributions of profile counts.
+2. **Feature engineering** — align a common set of account features across datasets; log-transform heavy-tailed counts; derive account age, tweets/day, follower/following ratio, profile-completeness flags.
+3. **Models** — Logistic Regression, Decision Tree, Random Forest (scikit-learn).
+4. **Evaluation** — F1-score (main metric, because classes are imbalanced), ROC-AUC, confusion matrix.
+5. **Analysis** — feature importance and inspection of misclassified humans (we detect *automated behaviour*, not make claims about real individuals).
+
+## Repository structure
+
+```
+├── data/          dataset instructions (raw data git-ignored)
+├── notebooks/     numbered notebooks, run in order (01_eda_..., 02_features_..., ...)
+├── src/           reusable code (feature extraction, training, evaluation)
+├── results/       metric tables and figures
+├── docs/proposal/ proposal slides, scripts and subtitles
+└── requirements.txt
+```
+
+## How to reproduce
+
+```bash
+git clone <this repo>
+cd <repo>
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+# download datasets into data/raw/ (see data/README.md)
+jupyter notebook   # run notebooks/ in numerical order
+```
+
+Everything runs on a laptop CPU; no GPU is required.
+
+## Status
+
+- [x] Proposal (2026-11-03)
+- [x] Datasets obtained
+- [ ] EDA
+- [ ] Feature engineering
+- [ ] Baselines and feature-group comparison
+- [ ] Cross-era experiment
+- [ ] Analysis, final presentation, report
+
+## Team
+
+| Member | Contribution |
+|---|---|
+| Shang Xun Lin | (to be filled) |
+| | |
+
+## References
+
+- Feng et al., *TwiBot-22: Towards Graph-Based Twitter Bot Detection*, NeurIPS 2022 Datasets and Benchmarks.
+- Shi et al., *MGTAB: A Multi-Relational Graph-Based Twitter Account Detection Benchmark*, 2023.
+- Cresci et al., *Fame for sale: Efficient detection of fake Twitter followers*, Decision Support Systems, 2015.
+- Cresci et al., *The paradigm-shift of social spambots*, WWW Companion 2017.
