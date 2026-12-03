@@ -11,7 +11,15 @@ Our research questions:
 
 1. **Baseline** — How well do classical models (Logistic Regression, Decision Tree, Random Forest) detect bots on a recent benchmark (TwiBot-22)?
 2. **Feature groups** — Do behaviour-derived features (e.g. tweets per day, follower/following ratio) improve over raw profile counts alone?
-3. **Cross-era generalization (main contribution)** — Bots change over time. If a model is trained on an *old* dataset (Cresci-15, 2015) and tested on a *newer* one (TwiBot-22, 2022), how much does performance drop, and which features stop being useful?
+3. **Cross-era generalization (main contribution)** — Bots change over time. If a model is trained on *older* data and tested on TwiBot-22 (2022), how much does performance drop as the time gap grows, and which features stop being useful?
+
+   | Train on | Test on | Time gap |
+   |---|---|---|
+   | TwiBot-22 train | TwiBot-22 test | 0 years (upper bound) |
+   | TwiBot-20 | TwiBot-22 test | ~2 years |
+   | Cresci-15 | TwiBot-22 test | ~7 years |
+
+   Accounts that appear in both training and test datasets are removed from the test set to avoid leakage.
 
 ### Changes since the proposal
 The proposal planned to use Cresci-2017. Following TA feedback that this data is outdated, we moved our main experiments to **TwiBot-22** (NeurIPS 2022 benchmark, ~1M users) and **MGTAB** (2022), and now use the older Cresci data to study how detectors age (question 3).
@@ -21,6 +29,7 @@ The proposal planned to use Cresci-2017. Following TA feedback that this data is
 | Dataset | Year | Labelled users | Role |
 |---|---|---|---|
 | TwiBot-22 | 2022 | ~1,000,000 | main benchmark (official train/valid/test split) |
+| TwiBot-20 | 2020 | ~230,000 | "2 years older" training data (same schema as TwiBot-22) |
 | MGTAB | 2022 | 10,199 | second recent dataset |
 | Cresci-15 | 2015 | ~5,300 | "old" data for the cross-era experiment |
 
@@ -54,6 +63,8 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 # download datasets into data/raw/ (see data/README.md)
+python src/build_features.py TwiBot-22   # -> data/processed/TwiBot-22_features.csv
+python src/build_features.py TwiBot-20
 jupyter notebook   # run notebooks/ in numerical order
 ```
 
@@ -64,7 +75,7 @@ Everything runs on a laptop CPU; no GPU is required.
 - [x] Proposal (2026-11-03)
 - [x] Datasets obtained
 - [ ] EDA
-- [ ] Feature engineering
+- [x] Feature extraction script (`src/build_features.py`) for TwiBot-22
 - [ ] Baselines and feature-group comparison
 - [ ] Cross-era experiment
 - [ ] Analysis, final presentation, report
