@@ -1,0 +1,20 @@
+check,dataset,value
+verified rate (human / bot),TwiBot-20,0.562 / 0.000
+median followers (human / bot),TwiBot-20,26666 / 719
+single-feature AUC: followers_count,TwiBot-20,0.266
+single-feature AUC: tweet_count,TwiBot-20,0.383
+single-feature AUC: listed_count,TwiBot-20,0.268
+single-feature AUC: description_len,TwiBot-20,0.5
+single-feature AUC: account_age_days,TwiBot-20,0.373
+single-feature AUC: verified,TwiBot-20,0.219
+verified rate (human / bot),TwiBot-22 test,0.000 / 0.000
+median followers (human / bot),TwiBot-22 test,414 / 63
+single-feature AUC: followers_count,TwiBot-22 test,0.296
+single-feature AUC: tweet_count,TwiBot-22 test,0.322
+single-feature AUC: listed_count,TwiBot-22 test,0.345
+single-feature AUC: description_len,TwiBot-22 test,0.305
+single-feature AUC: account_age_days,TwiBot-22 test,0.435
+single-feature AUC: verified,TwiBot-22 test,0.5
+TwiBot-20 RF -> 2022 test AUC (all cross-era features),TwiBot-22 test,0.463
+TwiBot-20 RF -> 2022 test AUC (without verified),TwiBot-22 test,0.528
+TwiBot-20 RF -> 2022 test AUC (without verified + follower-based),TwiBot-22 test,0.552

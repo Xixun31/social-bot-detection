@@ -16,8 +16,10 @@ Our research questions:
    | Train on | Test on | Time gap |
    |---|---|---|
    | TwiBot-22 train | TwiBot-22 test | 0 years (upper bound) |
+   | TwiBot-22 train, subsampled to TwiBot-20 size | TwiBot-22 test | 0 years (controls for training-set size) |
    | TwiBot-20 | TwiBot-22 test | ~2 years |
-   | Cresci-15 | TwiBot-22 test | ~7 years |
+   | Cresci-2017 | TwiBot-22 test | ~5 years |
+   | Cresci-2015 | TwiBot-22 test | ~7 years |
 
    Accounts that appear in both training and test datasets are removed from the test set to avoid leakage.
 
@@ -31,7 +33,8 @@ The proposal planned to use Cresci-2017. Following TA feedback that this data is
 | TwiBot-22 | 2022 | ~1,000,000 | main benchmark (official train/valid/test split) |
 | TwiBot-20 | 2020 | ~230,000 | "2 years older" training data (same schema as TwiBot-22) |
 | MGTAB | 2022 | 10,199 | second recent dataset |
-| Cresci-15 | 2015 | ~5,300 | "old" data for the cross-era experiment |
+| Cresci-2017 | 2017 | 14,368 | "old" data for the cross-era experiment (raw Bot Repository CSV) |
+| Cresci-2015 | 2015 | 5,301 | "old" data for the cross-era experiment (raw Bot Repository CSV) |
 
 Raw data is not in this repo — see [`data/README.md`](data/README.md) for download instructions.
 
@@ -68,6 +71,10 @@ python src/extract_twibot20_users.py      # TwiBot-20 only: pulls users out of t
 python src/build_features.py TwiBot-20
 python src/train_baselines.py             # Step 3 baselines, ~3 min on a laptop
 python src/feature_groups.py              # Step 4 feature-group comparison, ~9 min
+python src/build_features_cresci.py cresci-2015
+python src/build_features_cresci.py cresci-2017
+python src/cross_era.py                   # Step 5 cross-era experiment, ~11 min
+python src/diagnose_twibot20.py           # Step 5b why TwiBot-20 transfers so badly
 jupyter notebook   # run notebooks/ in numerical order
 ```
 
@@ -81,7 +88,7 @@ Everything runs on a laptop CPU; no GPU is required.
 - [x] Feature extraction (`src/build_features.py`) for TwiBot-22 and TwiBot-20
 - [x] Baselines on TwiBot-22 (`src/train_baselines.py`, results in `results/`)
 - [x] Feature-group comparison (`src/feature_groups.py`)
-- [ ] Cross-era experiment
+- [x] Cross-era experiment (`src/cross_era.py`, `src/diagnose_twibot20.py`)
 - [ ] Analysis, final presentation, report
 
 ## Team

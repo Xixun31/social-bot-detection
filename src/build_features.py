@@ -54,8 +54,8 @@ def _text(s: pd.Series) -> pd.Series:
 
 
 def _flag(s: pd.Series) -> pd.Series:
-    # TwiBot-22 stores booleans as bool, TwiBot-20 as the strings "True " / "False ".
-    return _text(s).str.lower().eq("true").astype(int)
+    # TwiBot-22 stores booleans as bool, TwiBot-20 as "True " / "False ", Cresci as "1" / empty.
+    return _text(s).str.lower().isin(["true", "1"]).astype(int)
 
 
 def build_features(df: pd.DataFrame) -> pd.DataFrame:
