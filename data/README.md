@@ -5,7 +5,7 @@ Raw datasets are **not** included in this repository (their licenses and the Twi
 ```
 data/raw/
 ├── TwiBot-22/        user.json, label.csv, split.csv, readme.md
-├── TwiBot-20/        user.json, label.csv, split.csv   (from TwiBot-20-Format22.zip)
+├── TwiBot-20/        node.json, label.csv, split.csv   (from TwiBot-20-Format22.zip; run src/extract_twibot20_users.py to create user.json)
 ├── MGTAB/            features.pt, labels_bot.pt, ...
 └── Cresci-15/        num_properties_tensor.pt, label.pt, ...
 ```

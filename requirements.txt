@@ -4,3 +4,4 @@ scikit-learn==1.9.1
 matplotlib==3.11.2
 torch==2.15.0
 jupyter
+ijson==3.6.0

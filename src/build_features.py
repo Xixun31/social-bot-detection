@@ -42,12 +42,20 @@ def load_raw(name: str) -> pd.DataFrame:
         users = pd.json_normalize(json.load(f))
     label = pd.read_csv(raw / "label.csv")
     split = pd.read_csv(raw / "split.csv")
+    # Inner join keeps labelled users only (TwiBot-20 also has ~218k unlabelled "support" users).
     df = users.merge(label, on="id").merge(split, on="id")
     return df
 
 
 def _text(s: pd.Series) -> pd.Series:
-    return s.fillna("").astype(str).str.strip()
+    # TwiBot-20 pads every string with a trailing space and writes missing values as "None".
+    t = s.astype(object).fillna("").astype(str).str.strip()
+    return t.mask(t == "None", "")
+
+
+def _flag(s: pd.Series) -> pd.Series:
+    # TwiBot-22 stores booleans as bool, TwiBot-20 as the strings "True " / "False ".
+    return _text(s).str.lower().eq("true").astype(int)
 
 
 def build_features(df: pd.DataFrame) -> pd.DataFrame:
@@ -56,11 +64,12 @@ def build_features(df: pd.DataFrame) -> pd.DataFrame:
     # --- basic counts / flags (directly from the Twitter API profile) ---
     for c in ["followers_count", "following_count", "tweet_count", "listed_count"]:
         out[c] = df[f"public_metrics.{c}"].astype(float)
-    out["verified"] = df["verified"].fillna(False).astype(int)
-    out["protected"] = df["protected"].fillna(False).astype(int)
+    out["verified"] = _flag(df["verified"])
+    out["protected"] = _flag(df["protected"])
 
     # --- derived behaviour features ---
-    created = pd.to_datetime(df["created_at"], utc=True, errors="coerce")
+    # TwiBot-22: "2020-01-16 02:02:55+00:00"; TwiBot-20: "Tue Nov 18 10:27:25 +0000 2008"
+    created = pd.to_datetime(_text(df["created_at"]), utc=True, errors="coerce", format="mixed")
     created = created.where(created.dt.year >= 2006)  # Twitter launched 2006; 1970 = bad value
     # Reference time = newest account in the dataset ~ when the data was collected.
     # Using "today" would make every account look years older than it was at labelling time.
@@ -78,7 +87,7 @@ def build_features(df: pd.DataFrame) -> pd.DataFrame:
     out["description_len"] = desc.str.len()
     out["has_url"] = (_text(df["url"]) != "").astype(int)
     out["has_location"] = (_text(df["location"]) != "").astype(int)
-    out["has_pinned_tweet"] = df["pinned_tweet_id"].notna().astype(int)
+    out["has_pinned_tweet"] = (_text(df["pinned_tweet_id"]) != "").astype(int)
     out["default_profile_image"] = _text(df["profile_image_url"]).str.contains("default_profile").astype(int)
     out["name_len"] = _text(df["name"]).str.len()
     username = _text(df["username"])

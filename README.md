@@ -75,7 +75,7 @@ Everything runs on a laptop CPU; no GPU is required.
 - [x] Proposal (2026-11-03)
 - [x] Datasets obtained
 - [ ] EDA
-- [x] Feature extraction script (`src/build_features.py`) for TwiBot-22
+- [x] Feature extraction (`src/build_features.py`) for TwiBot-22 and TwiBot-20
 - [ ] Baselines and feature-group comparison
 - [ ] Cross-era experiment
 - [ ] Analysis, final presentation, report
