@@ -67,6 +67,7 @@ python src/build_features.py TwiBot-22   # -> data/processed/TwiBot-22_features.
 python src/extract_twibot20_users.py      # TwiBot-20 only: pulls users out of the 5.8 GB node.json
 python src/build_features.py TwiBot-20
 python src/train_baselines.py             # Step 3 baselines, ~3 min on a laptop
+python src/feature_groups.py              # Step 4 feature-group comparison, ~9 min
 jupyter notebook   # run notebooks/ in numerical order
 ```
 
@@ -79,7 +80,7 @@ Everything runs on a laptop CPU; no GPU is required.
 - [ ] EDA
 - [x] Feature extraction (`src/build_features.py`) for TwiBot-22 and TwiBot-20
 - [x] Baselines on TwiBot-22 (`src/train_baselines.py`, results in `results/`)
-- [ ] Feature-group comparison
+- [x] Feature-group comparison (`src/feature_groups.py`)
 - [ ] Cross-era experiment
 - [ ] Analysis, final presentation, report
 
