@@ -64,6 +64,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 # download datasets into data/raw/ (see data/README.md)
 python src/build_features.py TwiBot-22   # -> data/processed/TwiBot-22_features.csv
+python src/extract_twibot20_users.py      # TwiBot-20 only: pulls users out of the 5.8 GB node.json
 python src/build_features.py TwiBot-20
 jupyter notebook   # run notebooks/ in numerical order
 ```
