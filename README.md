@@ -75,6 +75,7 @@ python src/build_features_cresci.py cresci-2015
 python src/build_features_cresci.py cresci-2017
 python src/cross_era.py                   # Step 5 cross-era experiment, ~11 min
 python src/diagnose_twibot20.py           # Step 5b why TwiBot-20 transfers so badly
+python src/error_analysis.py              # Step 6 permutation importance + error analysis, ~2 min
 jupyter notebook   # run notebooks/ in numerical order
 ```
 
@@ -89,7 +90,8 @@ Everything runs on a laptop CPU; no GPU is required.
 - [x] Baselines on TwiBot-22 (`src/train_baselines.py`, results in `results/`)
 - [x] Feature-group comparison (`src/feature_groups.py`)
 - [x] Cross-era experiment (`src/cross_era.py`, `src/diagnose_twibot20.py`)
-- [ ] Analysis, final presentation, report
+- [x] Analysis (`src/error_analysis.py`)
+- [ ] Final presentation, report
 
 ## Team
 
