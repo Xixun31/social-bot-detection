@@ -24,15 +24,14 @@ Our research questions:
    Accounts that appear in both training and test datasets are removed from the test set to avoid leakage.
 
 ### Changes since the proposal
-The proposal planned to use Cresci-2017. Following TA feedback that this data is outdated, we moved our main experiments to **TwiBot-22** (NeurIPS 2022 benchmark, ~1M users) and **MGTAB** (2022), and now use the older Cresci data to study how detectors age (question 3).
+The proposal planned to use Cresci-2017. Following TA feedback that this data is outdated, we moved our main experiments to **TwiBot-22** (NeurIPS 2022 benchmark, ~1M users), and now use older data (TwiBot-20, Cresci-2017, Cresci-2015) to study how detectors age (question 3). We also downloaded MGTAB but did not use it in the experiments.
 
 ## Datasets
 
 | Dataset | Year | Labelled users | Role |
 |---|---|---|---|
 | TwiBot-22 | 2022 | ~1,000,000 | main benchmark (official train/valid/test split) |
-| TwiBot-20 | 2020 | ~230,000 | "2 years older" training data (same schema as TwiBot-22) |
-| MGTAB | 2022 | 10,199 | second recent dataset |
+| TwiBot-20 | 2020 | 11,826 | "2 years older" training data (same schema as TwiBot-22) |
 | Cresci-2017 | 2017 | 14,368 | "old" data for the cross-era experiment (raw Bot Repository CSV) |
 | Cresci-2015 | 2015 | 5,301 | "old" data for the cross-era experiment (raw Bot Repository CSV) |
 
@@ -85,7 +84,7 @@ Everything runs on a laptop CPU; no GPU is required.
 
 - [x] Proposal (2026-11-03)
 - [x] Datasets obtained
-- [ ] EDA
+- [x] EDA (`notebooks/01_eda_twibot22.ipynb`)
 - [x] Feature extraction (`src/build_features.py`) for TwiBot-22 and TwiBot-20
 - [x] Baselines on TwiBot-22 (`src/train_baselines.py`, results in `results/`)
 - [x] Feature-group comparison (`src/feature_groups.py`)
@@ -103,6 +102,5 @@ Everything runs on a laptop CPU; no GPU is required.
 ## References
 
 - Feng et al., *TwiBot-22: Towards Graph-Based Twitter Bot Detection*, NeurIPS 2022 Datasets and Benchmarks.
-- Shi et al., *MGTAB: A Multi-Relational Graph-Based Twitter Account Detection Benchmark*, 2023.
 - Cresci et al., *Fame for sale: Efficient detection of fake Twitter followers*, Decision Support Systems, 2015.
 - Cresci et al., *The paradigm-shift of social spambots*, WWW Companion 2017.

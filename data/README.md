@@ -6,7 +6,7 @@ Raw datasets are **not** included in this repository (their licenses and the Twi
 data/raw/
 ├── TwiBot-22/        user.json, label.csv, split.csv, readme.md
 ├── TwiBot-20/        node.json, label.csv, split.csv   (from TwiBot-20-Format22.zip; run src/extract_twibot20_users.py to create user.json)
-├── MGTAB/            features.pt, labels_bot.pt, ...
+├── MGTAB/            features.pt, labels_bot.pt, ...   (downloaded, not used in the experiments)
 ├── Cresci-15/        num_properties_tensor.pt, label.pt, ...   (MGTAB version, not used: features are anonymous z-scores)
 ├── cresci-2015/      E13/ TFP/ FSF/ INT/ TWT/ — each with users.csv
 └── cresci-2017/      genuine_accounts/ fake_followers/ social_spambots_1..3/ traditional_spambots_1..4/ — each with users.csv
