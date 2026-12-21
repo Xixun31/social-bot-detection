@@ -116,7 +116,7 @@
 | +Profile | 0.537 / 0.737 | 0.548 / 0.755 |
 | All | 0.538 / 0.737 | 0.550 / 0.757 |
 
-Permutation importance（`permutation_importance_twibot22.png`）：has_description 0.052、followers 0.031、description_len 0.018；verified、listed ≈ 0。
+Permutation importance（`permutation_importance_twibot22.png`）：has_description 0.041、followers 0.031、description_len 0.022；verified、listed ≈ 0。
 
 解讀方向：proposal 的假設（行為特徵有幫助）不成立；impurity importance vs permutation importance 的差別；RF 只在加 Profile 後明顯贏 LR（交互作用）。
 
@@ -141,10 +141,10 @@ Permutation importance（`permutation_importance_twibot22.png`）：has_descript
 ### 5.5 Error analysis（`results/error_analysis_twibot22.csv`，圖 `error_analysis_twibot22.png`）
 | | TN | FP | TP | FN |
 |---|---|---|---|---|
-| count | 39,639 | 30,917 | 22,751 | 6,693 |
-| followers | 1,434 | 67 | 30 | 850 |
-| tweets | 2,183 | 137 | 61 | 1,059 |
-| bio length | 125 | 33 | 0 | 122 |
+| count | 43,328 | 27,228 | 21,663 | 7,781 |
+| followers | 1,231 | 54 | 27 | 716 |
+| tweets | 1,956 | 118 | 55 | 896 |
+| bio length | 123 | 27 | 0 | 118 |
 
 ✅ 每張圖都有在文中被引用並解讀嗎？
 

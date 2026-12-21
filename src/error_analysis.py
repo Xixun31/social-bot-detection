@@ -18,13 +18,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.impute import SimpleImputer
 from sklearn.inspection import permutation_importance
-from sklearn.pipeline import make_pipeline
 
 from build_features import ALL_FEATURES
-from train_baselines import best_threshold
+from train_baselines import best_threshold, evaluate, make_models
 
 ROOT = Path(__file__).resolve().parents[1]
 SHOW = ["followers_count", "following_count", "tweet_count", "listed_count",
@@ -36,11 +33,20 @@ def main():
     df = pd.read_csv(ROOT / "data" / "processed" / "TwiBot-22_features.csv")
     tr, va, te = (df[df["split"] == s] for s in ("train", "val", "test"))
 
-    model = make_pipeline(SimpleImputer(strategy="median"),
-                          RandomForestClassifier(n_estimators=200, min_samples_leaf=5,
-                                                 class_weight="balanced", n_jobs=-1, random_state=0))
-    model.fit(tr[ALL_FEATURES], tr["label"])
-    thr, _ = best_threshold(va["label"].to_numpy(), model.predict_proba(va[ALL_FEATURES])[:, 1])
+    # Same candidates, seed and selection rule as train_baselines.py, so this is the model
+    # reported in results/baselines_twibot22.csv.
+    best = None
+    for cand in make_models()["Random Forest"]:
+        cand.fit(tr[ALL_FEATURES], tr["label"])
+        t, f1 = best_threshold(va["label"].to_numpy(), cand.predict_proba(va[ALL_FEATURES])[:, 1])
+        if best is None or f1 > best[1]:
+            best = (cand, f1, t)
+    model, _, thr = best
+    res = evaluate(te["label"].to_numpy(), model.predict_proba(te[ALL_FEATURES])[:, 1], thr)
+    ref = pd.read_csv(ROOT / "results" / "baselines_twibot22.csv", index_col="model").loc["Random Forest"]
+    print("min_samples_leaf:", model.steps[-1][1].min_samples_leaf, "threshold:", round(thr, 2), res)
+    for k, v in res.items():
+        assert abs(v - ref[f"test_{k}"]) < 1e-3, f"{k} does not match baselines_twibot22.csv"
 
     # 1. permutation importance on a 20k test sample (full test set is slow and gives the same ranking)
     sample = te.sample(n=20000, random_state=0)

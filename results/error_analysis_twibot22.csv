@@ -1,5 +1,5 @@
 outcome,count,followers_count,following_count,tweet_count,listed_count,account_age_days,tweets_per_day,description_len,has_url,has_location,verified
-TN: human passed,39639,1434.0,661.0,2183.0,20.0,2743.72,0.94,125.0,1.0,1.0,0.0
-FP: human flagged,30917,67.0,183.0,137.0,0.0,1766.82,0.1,33.0,0.0,1.0,0.0
-TP: bot caught,22751,30.0,148.0,61.0,0.0,1688.56,0.04,0.0,0.0,0.0,0.0
-FN: bot missed,6693,850.0,450.0,1059.0,11.0,2146.17,0.56,122.0,1.0,1.0,0.0
+TN: human passed,43328,1231.0,623.0,1956.0,17.0,2692.66,0.86,123.0,1.0,1.0,0.0
+FP: human flagged,27228,54.0,169.0,118.0,0.0,1724.34,0.08,27.0,0.0,1.0,0.0
+TP: bot caught,21663,27.0,143.0,55.0,0.0,1691.34,0.04,0.0,0.0,0.0,0.0
+FN: bot missed,7781,716.0,423.0,896.0,9.0,2086.65,0.51,118.0,1.0,1.0,0.0
